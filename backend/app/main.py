@@ -25,21 +25,17 @@ def create_application() -> FastAPI:
         redoc_url="/redoc"
     )
 
-    # --- UPDATED CORS MIDDLEWARE CONFIGURATION ---
-    # This explicitly permits your React Vite development server to communicate with the API
-    origins = [
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ]
-
+    # --- UPDATED CORS MIDDLEWARE CONFIGURATION FOR PRODUCTION ---
+    # Setting allow_origins to ["*"] prevents live clients (like Vercel deployments)
+    # from being blocked by cross-origin security walls.
     application.add_middleware(
         CORSMiddleware,
-        allow_origins=origins,
+        allow_origins=["*"],
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
     )
-    # ---------------------------------------------
+    # -------------------------------------------------------------
         
     # Mount routing segments
     application.include_router(auth_router, prefix=f"{settings.API_V1_STR}/auth", tags=["Authentication"])
